@@ -34,7 +34,27 @@ app.get('/todos', async (req, res, next) => {
     } catch (error) {
         next(error);
     }
+ });
+
+
+    // Query route: GET /todos?completed=true/false
+   app.get('/todos', async (req, res, next) => {
+    try {
+        const { completed } = req.query;
+
+        let filter = {};
+
+        if (completed !== undefined) {
+            filter.completed = completed === "true";
+        }
+
+        const todos = await Todo.find(filter);
+        res.status(200).json(todos);
+    } catch (error) {
+        next(error);
+    }
 });
+
 
 
  
@@ -44,7 +64,7 @@ app.get('/todos', async (req, res, next) => {
 //- Get ALL request---Next is to write our first end point (todos) 
 app.get('/todos/completed', async (req, res, next) => {
     try {
-        
+
         const completed = await Todo.find({ completed: true });
         res.status(200).json(completed);
     } catch (error) {
